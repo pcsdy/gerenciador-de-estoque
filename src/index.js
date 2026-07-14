@@ -43,7 +43,7 @@ async function main() {
         const nome = await rl.question('Digite o nome do produto a ser removido: ');
 
         try {
-          const itemRemovido = controller.Remover(nome);
+          const itemRemovido = await controller.Remover(nome);
           console.log(`\n✔ Produto "${itemRemovido.nome}" foi removido do inventário.`);
         } catch (error) {
           console.log(`\n❌ Erro ao remover: ${error.message}`);
@@ -53,7 +53,7 @@ async function main() {
 
       case '3': {
         console.log('\n--- LISTA DE ITENS EM ESTOQUE ---');
-        const lista = controller.listandoTodos();
+        const lista = await controller.listandoTodos();
 
         if (lista.length === 0) {
           console.log('O estoque está vazio.');
@@ -69,12 +69,12 @@ async function main() {
 
       case '4': {
         console.log('\n--- ESTATÍSTICAS DO ESTOQUE ---');
-        console.log(`Total de Produtos Únicos: ${controller.TotalProdutosUnicos()}`);
-        console.log(`Quantidade Total de Itens: ${controller.QuantidadeTotalItens()}`);
-        console.log(`Peso Total do Estoque: ${controller.PesoTotal().toFixed(2)} kg`);
-        console.log(`Valor Total do Estoque: ${formatadorMoeda.format(controller.verValorTotal())}`);
-        console.log(`Média de Valor dos Produtos: ${formatadorMoeda.format(controller.MediaValor())}`);
-        console.log(`Média de Peso dos Produtos: ${controller.MediaPeso().toFixed(2)} kg`);
+        console.log(`Total de Produtos Únicos: ${await controller.TotalProdutosUnicos()}`);
+        console.log(`Quantidade Total de Itens: ${await controller.QuantidadeTotalItens()}`);
+        console.log(`Peso Total do Estoque: ${(await controller.PesoTotal()).toFixed(2)} kg`);
+        console.log(`Valor Total do Estoque: ${formatadorMoeda.format(await controller.verValorTotal())}`);
+        console.log(`Média de Valor dos Produtos: ${formatadorMoeda.format(await controller.MediaValor())}`);
+        console.log(`Média de Peso dos Produtos: ${(await controller.MediaPeso()).toFixed(2)} kg`);
         break;
       }
       case '0':

@@ -1,30 +1,30 @@
 import * as service from './service.js';
 
-export function adicionarItem(nome, peso, valor, quantidade) {
-  return service.adicionar(nome, peso, valor, quantidade);
+export async function adicionarItem(nome, peso, valor, quantidade) {
+  return await service.adicionar(nome, peso, valor, quantidade);
 }
 
-export function verValorTotal() {
-  return service.valorTotal();
+export async function verValorTotal() {
+  return await service.valorTotal();
 }
-export function listandoTodos(){
-  return service.listarTodos();
+export async function listandoTodos(){
+  return await service.listarTodos();
 }
-export function MediaPeso(){
-return service.mediaPeso();
+export async function MediaPeso(){
+return await service.mediaPeso();
 }
-export function MediaValor(){
-  return service.mediaValor();
+export async function MediaValor(){
+  return await service.mediaValor();
 }
-export function PesoTotal(){
-  return service.pesototal();
+export async function PesoTotal(){
+  return await service.pesototal();
 }
-export function QuantidadeTotalItens(){
-  return service.quantidadetotalitens();
+export async function QuantidadeTotalItens(){
+  return await service.quantidadetotalitens();
 }
-export function Remover(nome){
-  return service.remover(nome);
+export async function Remover(nome){
+  return await service.remover(nome);
 }
-export function TotalProdutosUnicos(){
-  return service.totalprodutosunicos();
+export async function TotalProdutosUnicos(){
+  return await service.totalprodutosunicos();
 }
